@@ -1,0 +1,87 @@
+<div class="container py-4">
+  <header class="mb-4">
+    <p class="text-uppercase fw-semibold fg-success text-sm mb-1">Punto de venta</p>
+    <h1 class="h3 mb-1">Facturas emitidas</h1>
+  </header>
+
+  @if (errorPdf()) {
+    <div class="alert theme-warning" role="status">{{ errorPdf() }}</div>
+  }
+
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h2 class="h6 mb-0">Listado de facturas</h2>
+    </div>
+
+    @if (cargando()) {
+      <div class="text-center py-5">
+        <div class="spinner-border fg-success" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="fg-3 mt-2 mb-0">Cargando facturas...</p>
+      </div>
+    } @else if (error()) {
+      <div class="alert theme-danger m-3" role="alert">{{ error() }}</div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>No. factura</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th class="text-end">Productos</th>
+              <th class="text-end">Total</th>
+              <th>Estado</th>
+              <th class="text-end">Reporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (factura of facturas(); track factura.id_factura) {
+              <tr>
+                <td>{{ factura.id_factura }}</td>
+                <td class="font-monospace text-nowrap">{{ factura.numero }}</td>
+                <td class="text-nowrap">
+                  {{ fecha(factura.fecha_emision) }}
+                  <span class="fg-3 text-sm">{{ hora(factura.fecha_emision) }}</span>
+                </td>
+                <td>
+                  <div class="fw-semibold">{{ factura.cliente }}</div>
+                  <div class="fg-3 text-sm">{{ factura.identificacion }}</div>
+                </td>
+                <td class="text-end">{{ factura.items }}</td>
+                <td class="text-end fw-semibold text-nowrap">{{ dinero(factura.total) }}</td>
+                <td
+                  class="fw-semibold"
+                  data-estado
+                  [class.fg-success]="factura.estado === 'EMITIDA'"
+                  [class.fg-danger]="factura.estado === 'ANULADA'"
+                >
+                  {{ factura.estado }}
+                </td>
+                <td class="text-end text-nowrap">
+                  <button
+                    type="button"
+                    class="btn-solid theme-success btn-sm"
+                    [disabled]="descargando() !== null"
+                    (click)="descargarPdf(factura.id_factura)"
+                  >
+                    @if (descargando() === factura.id_factura) {
+                      <span class="spinner-border spinner-sm me-1" aria-hidden="true"></span>
+                    }
+                    PDF
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="text-center fg-3 py-4">No hay facturas registradas.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

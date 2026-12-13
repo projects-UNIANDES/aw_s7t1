@@ -1,3 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+/* Bootstrap 6 se carga desde angular.json; aquí solo van los ajustes propios. */
 
-@import 'tailwindcss';
+.navbar-supermercado {
+  --bs-navbar-bg: #166534;
+}
+
+.marca {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #166534;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
